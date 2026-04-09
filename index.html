@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex & Jhon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+    }
+
+    body {
+      background-color: #000010;
+      background-image:
+        radial-gradient(ellipse at 15% 15%, #1e0540 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 85%, #0d0a2e 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, #06001a 0%, transparent 70%),
+        radial-gradient(ellipse at 8% 92%, #250045 0%, transparent 40%),
+        radial-gradient(ellipse at 92% 8%, #0a0020 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 100%, #180035 0%, transparent 40%);
+      font-family: 'Lato', sans-serif;
+      padding: 50px 24px 140px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ── STARS ── */
+    #stars-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NEBULA GLOW ORBS ── */
+    .nebula {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.18;
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+    .nebula-1 { width: 500px; height: 500px; background: #6a00cc; top: -100px; left: -100px; animation-delay: 0s; }
+    .nebula-2 { width: 400px; height: 400px; background: #2200aa; bottom: -80px; right: -80px; animation-delay: -7s; }
+    .nebula-3 { width: 300px; height: 300px; background: #9900cc; top: 40%; left: 60%; animation-delay: -14s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.08); }
+    }
+
+    /* ── HEADER ── */
+    .header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 6vw, 64px);
+      font-weight: 600;
+      color: #ecdeff;
+      letter-spacing: 8px;
+      line-height: 1.1;
+      text-shadow:
+        0 0 20px rgba(180, 80, 255, 0.6),
+        0 0 60px rgba(120, 40, 220, 0.35),
+        0 0 100px rgba(80, 10, 180, 0.2);
+      animation: titleGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      from { text-shadow: 0 0 20px rgba(180,80,255,0.5), 0 0 60px rgba(120,40,220,0.3); }
+      to   { text-shadow: 0 0 30px rgba(200,100,255,0.8), 0 0 80px rgba(140,60,240,0.5), 0 0 120px rgba(100,20,200,0.3); }
+    }
+
+    .title-deco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .title-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(180, 100, 255, 0.6));
+    }
+    .title-line.right {
+      background: linear-gradient(to left, transparent, rgba(180, 100, 255, 0.6));
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(12px, 1.8vw, 15px);
+      color: #9b7acc;
+      letter-spacing: 4px;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* ── PHOTO CARD ── */
+    .photo-card {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(150, 70, 255, 0.25);
+      box-shadow:
+        0 4px 24px rgba(80, 10, 180, 0.35),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      animation: cardFadeIn 0.6s ease both;
+    }
+
+    .photo-card:nth-child(1) { animation-delay: 0.05s; }
+    .photo-card:nth-child(2) { animation-delay: 0.10s; }
+    .photo-card:nth-child(3) { animation-delay: 0.15s; }
+    .photo-card:nth-child(4) { animation-delay: 0.20s; }
+    .photo-card:nth-child(5) { animation-delay: 0.25s; }
+    .photo-card:nth-child(6) { animation-delay: 0.30s; }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .photo-card:hover {
+      transform: scale(1.045) translateY(-6px);
+      box-shadow:
+        0 16px 50px rgba(140, 40, 255, 0.55),
+        0 0 0 1px rgba(200, 130, 255, 0.35),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease, filter 0.3s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.06);
+      filter: brightness(1.1) saturate(1.15);
+    }
+
+    /* Placeholder when image not found */
+    .photo-placeholder {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a0a3a 0%, #0d0030 50%, #200050 100%);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      color: rgba(160, 90, 255, 0.35);
+      font-size: 32px;
+    }
+
+    .photo-placeholder span {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: rgba(140, 70, 220, 0.3);
+      font-family: 'Lato', sans-serif;
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 0, 25, 0.78) 0%, rgba(30, 5, 60, 0.15) 55%, transparent 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px 14px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-card:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    .photo-hint {
+      font-size: 11px;
+      color: rgba(220, 170, 255, 0.9);
+      letter-spacing: 1.5px;
+      text-transform: lowercase;
+    }
+
+    .photo-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 28px;
+      height: 28px;
+      background: rgba(60, 10, 130, 0.7);
+      border: 1px solid rgba(180, 100, 255, 0.45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #d0a0ff;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .photo-card:hover .photo-num {
+      background: rgba(100, 30, 200, 0.8);
+      border-color: rgba(200, 140, 255, 0.7);
+    }
+
+    /* ── MODAL ── */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 12, 0.88);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-backdrop.open .modal {
+      animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.94); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal {
+      background: linear-gradient(155deg, #0d0025 0%, #1c0045 40%, #0a001e 100%);
+      border: 1px solid rgba(160, 70, 255, 0.35);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow:
+        0 24px 80px rgba(100, 0, 230, 0.55),
+        0 0 0 1px rgba(120, 50, 255, 0.15),
+        inset 0 0 60px rgba(80, 0, 180, 0.1);
+    }
+
+    .modal-img-wrap {
+      width: 100%;
+      height: 230px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.82) saturate(1.1);
+    }
+
+    .modal-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #180040, #0a0028, #220055);
+      font-size: 48px;
+      color: rgba(160, 80, 255, 0.3);
+    }
+
+    .modal-img-gradient {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to top, #1c0045, transparent);
+    }
+
+    .modal-body {
+      padding: 26px 34px 34px;
+    }
+
+    .modal-deco {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .modal-deco-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(160, 80, 255, 0.5), transparent);
+    }
+
+    .modal-deco-symbol {
+      color: rgba(200, 130, 255, 0.6);
+      font-size: 13px;
+      letter-spacing: 4px;
+    }
+
+    .modal-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(15px, 2.2vw, 17px);
+      line-height: 1.9;
+      color: #dcc5f8;
+      text-align: center;
+      letter-spacing: 0.2px;
+      padding: 0 4px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: center;
+      margin-top: 26px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid rgba(160, 80, 255, 0.35);
+      color: rgba(190, 130, 255, 0.8);
+      padding: 9px 34px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      transition: all 0.25s ease;
+      text-transform: lowercase;
+    }
+
+    .modal-close:hover {
+      background: rgba(100, 30, 200, 0.3);
+      border-color: rgba(200, 140, 255, 0.6);
+      color: #e4c8ff;
+      box-shadow: 0 0 20px rgba(140, 60, 255, 0.25);
+    }
+
+    /* ── MUSIC PLAYER ── */
+    .player {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 100;
+      background: rgba(8, 0, 25, 0.92);
+      border: 1px solid rgba(130, 50, 255, 0.35);
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow:
+        0 8px 36px rgba(70, 0, 180, 0.45),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      width: 270px;
+      animation: playerFadeIn 1s ease 0.5s both;
+    }
+
+    @keyframes playerFadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .player-art {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3a0080, #1a0040);
+      border: 1px solid rgba(160, 80, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .player-art::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(200, 100, 255, 0.15), transparent 60%);
+    }
+
+    .player-disc-outer {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(180, 100, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin 8s linear infinite paused;
+    }
+
+    .player-disc-outer.spinning {
+      animation-play-state: running;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .player-disc-inner {
+      width: 8px;
+      height: 8px;
+      background: rgba(210, 150, 255, 0.75);
+      border-radius: 50%;
+    }
+
+    .player-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .player-song {
+      font-size: 12px;
+      font-weight: 400;
+      color: #c8a0f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+
+    .player-artist {
+      font-size: 10px;
+      color: rgba(150, 90, 210, 0.65);
+      letter-spacing: 0.5px;
+    }
+
+    .player-status {
+      font-size: 10px;
+      color: rgba(140, 80, 200, 0.5);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .player-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(90, 20, 190, 0.5);
+      border: 1px solid rgba(180, 100, 255, 0.4);
+      color: #d8b0ff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .player-btn:hover {
+      background: rgba(120, 50, 220, 0.7);
+      border-color: rgba(200, 140, 255, 0.65);
+      color: #f0d8ff;
+      box-shadow: 0 0 14px rgba(160, 60, 255, 0.4);
+    }
+
+    .player-progress-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: rgba(80, 30, 160, 0.35);
+      border-radius: 0 0 16px 16px;
+      overflow: hidden;
+    }
+
+    .player-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to right, #7030cc, #c060ff);
+      border-radius: 2px;
+      transition: width 0.8s linear;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      body { padding: 36px 14px 130px; }
+      .player { width: calc(100vw - 28px); left: 14px; bottom: 14px; }
+    }
+
+    @media (max-width: 380px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nebula orbs -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- Stars canvas -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="header">
+    <h1 class="title">Alex &amp; Jhon</h1>
+    <div class="title-deco">
+      <div class="title-line"></div>
+      <p class="subtitle">nuestras chori-fotos</p>
+      <div class="title-line right"></div>
+    </div>
+  </header>
+
+  <!-- Photo grid -->
+  <main class="grid" id="grid"></main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-text">
+    <div class="modal">
+      <div class="modal-img-wrap" id="modal-img-wrap"></div>
+      <div class="modal-body">
+        <div class="modal-deco">
+          <div class="modal-deco-line"></div>
+          <div class="modal-deco-symbol">✦ ✦ ✦</div>
+          <div class="modal-deco-line"></div>
+        </div>
+        <p class="modal-text" id="modal-text"></p>
+        <div class="modal-footer">
+          <button class="modal-close" id="modal-close">cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Music Player -->
+  <div class="player">
+    <div class="player-art">
+      <div class="player-disc-outer" id="disc">
+        <div class="player-disc-inner"></div>
+      </div>
+    </div>
+    <div class="player-info">
+      <div class="player-song">Something About Us</div>
+      <div class="player-artist">Daft Punk</div>
+      <div class="player-status" id="player-status">haz clic en ▶ para reproducir</div>
+    </div>
+    <button class="player-btn" id="play-btn" aria-label="Reproducir/Pausar">▶</button>
+    <div class="player-progress-bar">
+      <div class="player-progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ─── DATA ─── */
+    const photos = [
+      {
+        src: "foto1.jpeg",
+        text: "Todavía recuerdo esa foto, no es la primera, es la segunda, pero es la que más te gustó que es lo que importa. No te imaginas lo nervioso que estaba ese día, sin aun tener en cuenta que ibamos a pasar por muchas cosas, tanto buenas como malas. Te quiero mucho mi choricitos."
+      },
+      {
+        src: "foto2.jpeg",
+        text: "En ese día recuerdo acompañarte de compras, comer por primera vez para mí en el Five Guys, escribir nuestros nombres en una hoja, hacer cualquier tipo de cosa de la cual estemos orgullosos a día de hoy. Espero tener muchas más primeras veces contigo."
+      },
+      {
+        src: "foto3.jpeg",
+        text: "Pongo esta foto porque recuerdo haberte dicho muchas veces que en dicha foto se te ve genuinamente feliz, y al fin y al cabo es lo que me llena, verte feliz."
+      },
+      {
+        src: "foto4.jpeg",
+        text: "Marruecos, nuestro primer viaje y por el cual sé que hiciste muchos esfuerzos. Espero que sigas acompañándome en mis locuras por mucho tiempo. Iría a donde sea contigo, choricitos."
+      },
+      {
+        src: "foto5.jpeg",
+        text: "Andorra, mi primera vez en un festival y qué mejor que contigo. Las cosas no salieron como queríamos pero pudimos salir adelante. Te quiero mucho mi choricitos."
+      },
+      {
+        src: "foto6.jpeg",
+        text: "Nuestra última foto juntos de cuando viniste. No importa el lugar en el que nos encontremos, no importa el momento, mucho menos la hora. Para mí lo importante es estar contigo, sea donde sea, haciendo lo que sea. Te quiero mucho mucho, Alex."
+      }
+    ];
+
+    /* ─── STARS ─── */
+    (function() {
+      const canvas = document.getElementById('stars-canvas');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function createStars() {
+        stars = [];
+        for (let i = 0; i < 160; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.4 + 0.3,
+            alpha: Math.random() * 0.7 + 0.2,
+            speed: Math.random() * 0.012 + 0.004,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        frame += 0.01;
+        stars.forEach(s => {
+          const a = s.alpha * (0.5 + 0.5 * Math.sin(frame * s.speed * 60 + s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${a})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      createStars();
+      draw();
+      window.addEventListener('resize', () => { resize(); createStars(); });
+    })();
+
+    /* ─── BUILD GRID ─── */
+    (function() {
+      const grid = document.getElementById('grid');
+      photos.forEach((p, i) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Abrir carta de la foto ${i + 1}`);
+
+        const img = document.createElement('img');
+        img.src = p.src;
+        img.alt = `Foto ${i + 1}`;
+        img.loading = 'lazy';
+
+        const placeholder = document.createElement('div');
+        placeholder.className = 'photo-placeholder';
+        placeholder.innerHTML = `<span>✦</span><span>foto ${i + 1}</span>`;
+
+        img.onerror = function() {
+          this.style.display = 'none';
+          placeholder.style.display = 'flex';
+        };
+
+        const overlay = document.createElement('div');
+        overlay.className = 'photo-overlay';
+        overlay.innerHTML = `<span class="photo-hint">leer carta ✦</span>`;
+
+        const num = document.createElement('div');
+        num.className = 'photo-num';
+        num.textContent = i + 1;
+
+        card.appendChild(img);
+        card.appendChild(placeholder);
+        card.appendChild(overlay);
+        card.appendChild(num);
+
+        card.addEventListener('click', () => openModal(i));
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') openModal(i); });
+
+        grid.appendChild(card);
+      });
+    })();
+
+    /* ─── MODAL ─── */
+    function openModal(i) {
+      const wrap = document.getElementById('modal-img-wrap');
+      wrap.innerHTML = '';
+
+      const img = document.createElement('img');
+      img.src = photos[i].src;
+      img.className = 'modal-img';
+      img.alt = `Foto ${i + 1}`;
+
+      const grad = document.createElement('div');
+      grad.className = 'modal-img-gradient';
+
+      img.onerror = function() {
+        this.remove();
+        const ph = document.createElement('div');
+        ph.className = 'modal-img-placeholder';
+        ph.textContent = '✦';
+        wrap.appendChild(ph);
+        wrap.appendChild(grad);
+      };
+
+      wrap.appendChild(img);
+      wrap.appendChild(grad);
+
+      document.getElementById('modal-text').textContent = photos[i].text;
+
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.style.display = 'flex';
+      requestAnimationFrame(() => backdrop.classList.add('open'));
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.remove('open');
+      setTimeout(() => { backdrop.style.display = 'none'; }, 320);
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    /* ─── MUSIC PLAYER ─── */
+    (function() {
+      /*
+        INSTRUCCIONES PARA AGREGAR LA CANCIÓN:
+        ─────────────────────────────────────────────────────────────────────
+        1. Consigue el archivo de audio "Something About Us" de Daft Punk
+           (por ejemplo, descargándolo legalmente o usando una herramienta
+           como yt-dlp para uso personal).
+        2. Guárdalo como "something_about_us.mp3" en la MISMA carpeta
+           que este archivo HTML.
+        3. Quita el comentario de la línea AUDIO_SRC abajo (borra las /* y *\/)
+           y asegúrate de que el nombre del archivo coincida.
+        ─────────────────────────────────────────────────────────────────────
+      */
+      const AUDIO_SRC = "something_about_us.mp3"; // ← pon aquí el nombre del archivo de audio
+
+      let audio = null;
+      let playing = false;
+      let progressInterval = null;
+
+      const playBtn = document.getElementById('play-btn');
+      const statusEl = document.getElementById('player-status');
+      const progressFill = document.getElementById('progress-fill');
+      const disc = document.getElementById('disc');
+
+      function setStatus(text) {
+        statusEl.textContent = text;
+      }
+
+      function startProgress() {
+        if (progressInterval) clearInterval(progressInterval);
+        progressInterval = setInterval(() => {
+          if (audio && !audio.paused && audio.duration) {
+            const pct = (audio.currentTime / audio.duration) * 100;
+            progressFill.style.width = pct.toFixed(1) + '%';
+          }
+        }, 600);
+      }
+
+      function stopProgress() {
+        if (progressInterval) clearInterval(progressInterval);
+      }
+
+      playBtn.addEventListener('click', () => {
+        if (!audio) {
+          audio = new Audio(AUDIO_SRC);
+          audio.volume = 0.75;
+          audio.loop = true;
+
+          audio.addEventListener('canplay', () => {
+            audio.play().then(() => {
+              playing = true;
+              playBtn.textContent = '⏸';
+              setStatus('reproduciendo ♪');
+              disc.classList.add('spinning');
+              startProgress();
+            }).catch(() => {
+              setStatus('archivo no encontrado');
+            });
+          });
+
+          audio.addEventListener('error', () => {
+            setStatus('pon "something_about_us.mp3" aquí');
+            audio = null;
+          });
+
+          setStatus('cargando...');
+        } else if (playing) {
+          audio.pause();
+          playing = false;
+          playBtn.textContent = '▶';
+          setStatus('pausado');
+          disc.classList.remove('spinning');
+          stopProgress();
+        } else {
+          audio.play().then(() => {
+            playing = true;
+            playBtn.textContent = '⏸';
+            setStatus('reproduciendo ♪');
+            disc.classList.add('spinning');
+            startProgress();
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
